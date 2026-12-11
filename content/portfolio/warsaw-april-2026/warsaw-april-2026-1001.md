@@ -9,6 +9,5 @@ tags:
 - digital
 - warsaw
 - color
-- portfolio
 ---
 
