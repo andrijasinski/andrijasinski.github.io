@@ -1,0 +1,9 @@
+{{- /*
+    Returns the one display variant of an image, used by the photo page, the
+    album grid and og:image so each photo is published as a single file.
+    AutoOrient is needed because resizing ignores EXIF orientation.
+
+    Usage:
+        {{ $img = partial "helpers/resize" $img }}
+*/ -}}
+{{- return .Filter images.AutoOrient (images.Process "resize 2000x") -}}
