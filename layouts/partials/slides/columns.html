@@ -17,7 +17,7 @@
                 people: 1
 -->
 
-{{ $titleKey := .ctx.Params.Title | default .ctx.Data.Term | default "" }}
+{{ $titleKey := .ctx.Data.Term | default .ctx.Title | default "" }}
 
 <!-- desktop columns -->
 {{ $columnsCount := 0 }}
@@ -38,7 +38,7 @@
 {{ if .ctx.Site.Taxonomies.tags }}
 	{{ $posts = index .ctx.Site.Taxonomies.tags $titleKey }}
 	{{ $posts = sort $posts ".Params.weight" "desc" }}
-	{{ $posts = sort $posts ".Params.date" "desc" }}
+	{{ $posts = sort $posts "Date" "desc" }}
 {{ end }}
 
 {{ $postsCount := len ($posts) }}

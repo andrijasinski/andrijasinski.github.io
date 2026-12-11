@@ -18,7 +18,7 @@
         {{ end }}
 
         {{ if not .ctx.Params.hideDate }}
-            {{ if .ctx.Params.Date }}
+            {{ if not .ctx.Date.IsZero }}
                 <div class="center column slide-meta-el grey">
                     <p>{{ .ctx.Page.Date | time.Format ":date_long" }}</p>
                 </div>

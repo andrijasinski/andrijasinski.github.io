@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
 
@@ -37,21 +37,23 @@ jobs:
           wget -O ${{ runner.temp }}/hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
           sudo dpkg -i ${{ runner.temp }}/hugo.deb
 
+      # Hugo writes processed images to resources/_gen (not HUGO_CACHEDIR).
+      # The key changes whenever images or templates change, so a new cache
+      # gets saved; restore-keys falls back to the most recent one.
       - name: Cache Hugo resources
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
-          path: /tmp/hugo_cache
-          key: hugo-resources-${{ hashFiles('assets/**') }}
+          path: resources/_gen
+          key: hugo-resources-${{ hashFiles('assets/**', 'layouts/**', 'themes/**/layouts/**', 'config.yaml') }}
           restore-keys: |
             hugo-resources-
 
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v6
 
       - name: Build with Hugo
         env:
-          HUGO_CACHEDIR: /tmp/hugo_cache
           HUGO_ENVIRONMENT: production
         run: |
           hugo \
@@ -60,7 +62,7 @@ jobs:
             --baseURL "${{ steps.pages.outputs.base_url }}/"
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
 
@@ -73,4 +75,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
