@@ -23,20 +23,7 @@
                 {{ if (index $row "post").Params.images }}
                     {{ $scratch := newScratch }}
                     {{ partial "helpers/get" (dict "scratch" $scratch "row" (index $row "post").Params) }}
-                    {{ $img := $scratch.Get "img" }}
-                    {{ $resizer := "1000x r0" }}
-                    {{ with $img.Meta.Exif }}
-                        {{ if eq .Orientation 6 }}
-                            {{ $resizer = "1000x r270" }}
-                        {{ end }}
-                        {{ if eq .Orientation 3 }}
-                            {{ $resizer = "1000x r180" }}
-                        {{ end }}
-                        {{ if eq .Orientation 8 }}
-                            {{ $resizer = "1000x r90" }}
-                        {{ end }}
-                    {{ end }}
-                    {{ $img = $img.Resize $resizer }}
+                    {{ $img := partial "helpers/resize" ($scratch.Get "img") }}
                     <div class="center">
                         <div class="image-box {{ if eq ($.scratch.Get "columnsCount") 1 }} alittle {{ end }}">
                             <img
